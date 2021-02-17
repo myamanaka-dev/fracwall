@@ -1,0 +1,59 @@
+Fractal Wallpaper Generator
+"fracwall"
+M. Yamanaka
+email: myamanaka@live.com
+website: csmyamanaka.com
+license: MIT (See included "LICENSE" file for details)
+
+Description:
+============
+Have you just installed Arch Linux and your favourite window manager? Have you installed all the programs
+you need to make your workflow precisely how you like it? Don't like downloading random wallpapers from the
+internet but still want something epic to compliment your desktop setup? Why not make your own?
+The fractal wallpaper generator allows you to create a bitmap image of a complex fractal (Mandelbrot or Julia)
+so that you can add a homemade, and may I say, sophisticated looking wallpaper to decorate your awesome setup.
+
+Acknowledgment:
+===============
+I found the following two videos by the youtube channel "The Mathemagicians' Guild" extremely helpful
+in understanding the mathematical background of the Mandelbrot and Julia sets.
+  [1] "The Mandelbrot Set Explained" <https://www.youtube.com/watch?v=7MotVcGvFMg>
+  [2] "Julia Sets, and how they relate to The Mandelbrot Set" <https://www.youtube.com/watch?v=dctJ7ISkU-4>
+
+Additionally, I have employed a design concept from Suckless Software  <https://suckless.org>
+where the configuration file is a component of the source code.
+Please note, that unlike your typical Suckless software, I use a source and header for the configuration (i.e. there is a config.c and a config.h).
+The file to edit it "config.c".
+Please DO NOT edit "config.h"!
+
+Dependencies:
+=============
+File IO ++ "fileiopp" from my repositories <git.csmyamanaka.com/fileiopp>
+
+Installation:
+=============
+Edit the Makefile included in fracwall so that the "FIOPPDIR" variable points to the fileiopp directory.
+
+After that, compile the program with
+
+  make
+
+Uninstall:
+=========
+Get rid of binaries, *.o, and *.bmp files with
+
+  make clean
+
+Usage:
+======
+Edit the configuration file, "config.c", to your liking by modifying variables corresponding to screen size,
+complex number plane render window, Julia set fractal parameters, etc.
+
+Run the compiled program with
+
+  ./Fracwall
+
+This creates a bitmap file ("wallpaper.bmp" by default) which can then be set as a desktop wallpaper
+using hsetroot for example.
+
+
